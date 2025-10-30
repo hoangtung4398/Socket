@@ -1,0 +1,544 @@
+# Tasks: Socket Learning Application
+
+**Feature Branch**: `001-socket-learning-app`  
+**Input**: Design documents from `specs/001-socket-learning-app/`  
+**Prerequisites**: plan.md ✅, spec.md ✅, research.md ✅, data-model.md ✅, contracts/ ✅
+
+**Tests**: Testing is OPTIONAL per user request ("ignore testing"). No test tasks included.
+
+**Organization**: Tasks are grouped by user story (US1-US5) to enable independent implementation and testing of each story. Priorities follow spec.md: P1 (US1) → P2 (US2) → P3 (US3) → P4 (US4) → P5 (US5).
+
+## Format: `- [ ] [ID] [P?] [Story?] Description with file path`
+
+- **[P]**: Can run in parallel (different files, no dependencies on incomplete tasks)
+- **[Story]**: User story label (US1, US2, US3, US4, US5)
+- All paths shown are relative to repository root
+
+## Path Conventions
+
+**Frontend**: `src/frontend/src/` (Vue.js SPA)  
+**Backend**: `src/backend/` (C# ASP.NET Core)  
+**Content**: `content/` (JSON exercises, Markdown docs)
+
+---
+
+## Phase 1: Setup & Infrastructure
+
+**Purpose**: Project initialization, directory structure, and basic configuration
+
+**⚠️ START HERE**: Must complete before any other work
+
+- [ ] T001 Create root .gitignore with patterns: `bin/`, `obj/`, `*.user`, `*.suo`, `node_modules/`, `dist/`, `.env.local`
+- [ ] T002 Create src/ directory for all source code
+- [ ] T003 Create content/ directory with subdirectories: `content/exercises/` and `content/docs/`
+- [ ] T004 Create specs/001-socket-learning-app/ directory (already exists, verify structure)
+- [ ] T005 Create src/backend/ directory for C# projects
+- [ ] T006 Create .NET solution: `dotnet new sln -n SocketLearning` in `src/backend/`
+- [ ] T007 Create SocketLearning.Core class library: `dotnet new classlib -n SocketLearning.Core -f net8.0` in `src/backend/`
+- [ ] T008 Create SocketLearning.Api web project: `dotnet new web -n SocketLearning.Api -f net8.0` in `src/backend/`
+- [ ] T009 Add projects to solution: `dotnet sln add SocketLearning.Core/SocketLearning.Core.csproj SocketLearning.Api/SocketLearning.Api.csproj` in `src/backend/`
+- [ ] T010 Add project reference: `dotnet add SocketLearning.Api/SocketLearning.Api.csproj reference SocketLearning.Core/SocketLearning.Core.csproj` in `src/backend/`
+- [ ] T011 Create src/frontend/ directory for Vue.js project
+- [ ] T012 Initialize Vue 3 + Vite project: `npm create vite@latest frontend -- --template vue-ts` in `src/`
+- [ ] T013 Install frontend dependencies: `npm install` in `src/frontend/`
+- [ ] T014 Install TailwindCSS: `npm install -D tailwindcss postcss autoprefixer` in `src/frontend/`
+- [ ] T015 Initialize TailwindCSS: `npx tailwindcss init -p` in `src/frontend/`
+- [ ] T016 Install Headless UI: `npm install @headlessui/vue` in `src/frontend/`
+- [ ] T017 Install Pinia: `npm install pinia` in `src/frontend/`
+- [ ] T018 Install Vue Router: `npm install vue-router@4` in `src/frontend/`
+- [ ] T019 Install Shiki for syntax highlighting: `npm install shiki` in `src/frontend/`
+- [ ] T020 Install marked for Markdown parsing: `npm install marked` in `src/frontend/`
+
+**Checkpoint**: Project structure created, all dependencies installed
+
+---
+
+## Phase 2: Foundational (Blocking Prerequisites)
+
+**Purpose**: Core infrastructure that MUST be complete before ANY user story implementation
+
+**⚠️ CRITICAL**: No user story work can begin until this phase is complete
+
+### Backend Foundation
+
+- [ ] T021 [P] Create Models/ directory in `src/backend/SocketLearning.Core/`
+- [ ] T022 [P] Create Services/ directory in `src/backend/SocketLearning.Core/`
+- [ ] T023 [P] Create Events/ directory in `src/backend/SocketLearning.Core/`
+- [ ] T024 [P] Create SocketConnection.cs model in `src/backend/SocketLearning.Core/Models/` (from data-model.md)
+- [ ] T025 [P] Create Message.cs model in `src/backend/SocketLearning.Core/Models/` (from data-model.md)
+- [ ] T026 [P] Create ClientSession.cs model in `src/backend/SocketLearning.Core/Models/` (from data-model.md)
+- [ ] T027 [P] Create ConnectionEventArgs.cs in `src/backend/SocketLearning.Core/Events/`
+- [ ] T028 [P] Create MessageEventArgs.cs in `src/backend/SocketLearning.Core/Events/`
+- [ ] T029 [P] Create ErrorEventArgs.cs in `src/backend/SocketLearning.Core/Events/`
+- [ ] T030 Configure appsettings.json in `src/backend/SocketLearning.Api/` with CORS origins, default TCP port 8888, logging
+- [ ] T031 Configure Program.cs in `src/backend/SocketLearning.Api/` with CORS policy for http://localhost:5173
+- [ ] T032 Add WebSocket middleware to Program.cs in `src/backend/SocketLearning.Api/` with KeepAliveInterval 120 seconds
+- [ ] T033 [P] Create WebSockets/ directory in `src/backend/SocketLearning.Api/`
+- [ ] T034 [P] Create DTOs/ directory in `src/backend/SocketLearning.Api/`
+- [ ] T035 Create WebSocketConnectionManager.cs in `src/backend/SocketLearning.Api/WebSockets/` (manages multiple WebSocket connections)
+- [ ] T036 [P] Create WebSocketMessage.cs DTO in `src/backend/SocketLearning.Api/DTOs/` (base message structure from contracts)
+- [ ] T037 [P] Create CommandMessage.cs DTO in `src/backend/SocketLearning.Api/DTOs/` (inherits WebSocketMessage)
+- [ ] T038 [P] Create EventMessage.cs DTO in `src/backend/SocketLearning.Api/DTOs/` (inherits WebSocketMessage)
+- [ ] T039 [P] Create ResponseMessage.cs DTO in `src/backend/SocketLearning.Api/DTOs/` (inherits WebSocketMessage)
+- [ ] T040 [P] Create ErrorMessage.cs DTO in `src/backend/SocketLearning.Api/DTOs/` (inherits WebSocketMessage)
+
+### Frontend Foundation
+
+- [ ] T041 [P] Configure tailwind.config.js in `src/frontend/` with content paths, primary color theme, Inter + Fira Code fonts
+- [ ] T042 [P] Create src/assets/main.css in `src/frontend/src/` with TailwindCSS directives (@tailwind base, components, utilities)
+- [ ] T043 [P] Update src/main.ts in `src/frontend/src/` to import TailwindCSS, create Pinia store, setup Vue Router
+- [ ] T044 [P] Configure vite.config.ts in `src/frontend/` with proxy for backend API (http://localhost:5000)
+- [ ] T045 [P] Create .env.development in `src/frontend/` with VITE_API_URL=http://localhost:5000, VITE_WS_URL=ws://localhost:5000/ws
+- [ ] T046 [P] Create src/types/ directory in `src/frontend/src/`
+- [ ] T047 [P] Create socket.ts TypeScript interfaces in `src/frontend/src/types/` (SocketConnection, ConnectionState from data-model.md)
+- [ ] T048 [P] Create message.ts TypeScript interfaces in `src/frontend/src/types/` (Message, MessageType from data-model.md)
+- [ ] T049 [P] Create exercise.ts TypeScript interfaces in `src/frontend/src/types/` (Exercise, ExerciseProgress from data-model.md)
+- [ ] T050 [P] Create websocket.ts TypeScript interfaces in `src/frontend/src/types/` (WebSocketMessage, CommandMessage, EventMessage from contracts)
+- [ ] T051 [P] Create src/stores/ directory in `src/frontend/src/`
+- [ ] T052 [P] Create socket.ts Pinia store in `src/frontend/src/stores/` (manages isServerRunning, serverPort, connectedClients state)
+- [ ] T053 [P] Create messages.ts Pinia store in `src/frontend/src/stores/` (manages messageHistory state)
+- [ ] T054 [P] Create exercises.ts Pinia store in `src/frontend/src/stores/` (manages exercises list, progress Map)
+- [ ] T055 [P] Create src/composables/ directory in `src/frontend/src/`
+- [ ] T056 Create useWebSocket.ts composable in `src/frontend/src/composables/` (WebSocket connection management with reconnection logic)
+- [ ] T057 [P] Create src/utils/ directory in `src/frontend/src/`
+- [ ] T058 [P] Create formatters.ts in `src/frontend/src/utils/` (date/time formatting functions)
+- [ ] T059 [P] Create highlighter.ts in `src/frontend/src/utils/` (Shiki initialization and highlightCode function)
+- [ ] T060 [P] Create src/router/ directory in `src/frontend/src/`
+- [ ] T061 Create index.ts router config in `src/frontend/src/router/` with routes for Home, Learn, Server, Client, Exercises
+- [ ] T062 [P] Create src/components/common/ directory in `src/frontend/src/components/`
+- [ ] T063 [P] Create src/views/ directory in `src/frontend/src/`
+- [ ] T064 Update App.vue in `src/frontend/src/` with router-view and navigation layout
+
+**Checkpoint**: Foundation complete - Backend has models/DTOs/WebSocket manager, Frontend has stores/composables/routing. Ready for user story implementation
+
+- [ ] T015 [P] Create ConnectionEvent model in src/SocketLearning.Core/Models/ConnectionEvent.cs
+- [ ] T016 [P] Create MessageEvent and MessageEventType in src/SocketLearning.Core/Models/MessageEvent.cs
+
+### Configuration Models
+
+- [ ] T017 [P] Create ServerConfiguration model in src/SocketLearning.Core/Models/ServerConfiguration.cs
+- [ ] T018 [P] Create ClientConfiguration model in src/SocketLearning.Core/Models/ClientConfiguration.cs
+
+### Infrastructure Services (Shared Across Stories)
+
+- [ ] T019 [P] Create ErrorTranslator class in src/SocketLearning.Core/Infrastructure/ErrorTranslator.cs with socket exception to user-friendly message mapping
+- [ ] T020 [P] Create Logger class in src/SocketLearning.Core/Infrastructure/Logger.cs for educational event logging
+
+**Checkpoint**: Foundation ready - user story implementation can now begin in parallel
+
+---
+
+## Phase 3: User Story 1 - Basic Socket Connection (Priority: P1) 🎯 MVP
+
+**Goal**: Establish a simple client-server TCP connection with clear feedback on connection status
+
+**Independent Test**: 
+1. Start server with `dotnet run --project src/SocketLearning.CLI -- server start --port 5000`
+2. In another terminal, run client with `dotnet run --project src/SocketLearning.CLI -- client connect localhost 5000`
+3. Verify both show "Connected" status
+4. Close client and verify server shows disconnection
+
+### Core Socket Implementation for US1
+
+- [ ] T021 [US1] Implement SocketServer class in src/SocketLearning.Core/Services/SocketServer.cs with TcpListener, Start/Stop methods, ConnectionChanged event
+- [ ] T022 [US1] Add AcceptClientsAsync method to SocketServer for handling incoming connections
+- [ ] T023 [US1] Add HandleClientAsync method to SocketServer with ConcurrentDictionary for client tracking
+- [ ] T024 [US1] Implement SocketClient class in src/SocketLearning.Core/Services/SocketClient.cs with TcpClient, ConnectAsync/DisconnectAsync methods
+- [ ] T025 [US1] Add connection state management and ConnectionChanged event to SocketClient
+- [ ] T026 [US1] Implement basic CONNECT protocol handshake (server sends CONNECT:OK:version:sessionId)
+
+### CLI Commands for US1
+
+- [ ] T027 [US1] Create ServerCommand class in src/SocketLearning.CLI/Commands/ServerCommand.cs with ExecuteAsync method
+- [ ] T028 [US1] Add Spectre.Console status display to ServerCommand showing port and listening state
+- [ ] T029 [US1] Create ClientCommand class in src/SocketLearning.CLI/Commands/ClientCommand.cs with ExecuteAsync method
+- [ ] T030 [US1] Add connection feedback UI to ClientCommand using Spectre.Console markup
+
+### UI Components for US1
+
+- [ ] T031 [US1] Create ConnectionView class in src/SocketLearning.CLI/UI/ConnectionView.cs for displaying connection status
+- [ ] T032 [US1] Implement status table in ConnectionView showing state, endpoint, duration
+
+### Program Entry Point
+
+- [ ] T033 [US1] Update Program.cs in src/SocketLearning.CLI/Program.cs with command routing for "server start" and "client connect"
+- [ ] T034 [US1] Add graceful shutdown handling (Ctrl+C) in Program.cs
+
+### Error Handling for US1
+
+- [ ] T035 [US1] Add error translation in ServerCommand for port-in-use, permission denied errors
+- [ ] T036 [US1] Add error translation in ClientCommand for connection-refused, timeout errors
+
+**Checkpoint**: User Story 1 complete - Basic connection working end-to-end
+
+---
+
+## Phase 4: User Story 2 - Send and Receive Messages (Priority: P2)
+
+**Goal**: Enable bidirectional text message exchange between client and server
+
+**Independent Test**:
+1. Start server and connect client (using US1 functionality)
+2. Type message in client and press Enter
+3. Verify server displays received message
+4. Type message in server console
+5. Verify client displays server message
+6. Confirm conversation flow works bidirectionally
+
+### Message Protocol Implementation for US2
+
+- [ ] T037 [P] [US2] Create MessageParser helper class in src/SocketLearning.Core/Services/MessageHandler.cs for parsing protocol messages
+- [ ] T038 [P] [US2] Create MessageValidator helper class in src/SocketLearning.Core/Services/MessageHandler.cs for validating message size and format
+- [ ] T039 [US2] Add ReceiveMessagesAsync method to SocketClient for continuous message reading
+- [ ] T040 [US2] Add MessageReceived event to SocketClient
+- [ ] T041 [US2] Add SendMessageAsync method to SocketClient for sending MSG:client:content messages
+- [ ] T042 [US2] Add ProcessMessageAsync method to SocketServer for handling incoming messages
+- [ ] T043 [US2] Add MessageReceived event to SocketServer
+- [ ] T044 [US2] Implement message echo functionality in SocketServer (server replies to client messages)
+
+### UI for Messaging (US2)
+
+- [ ] T045 [US2] Create MessageView class in src/SocketLearning.CLI/UI/MessageView.cs with Spectre.Console Table for message display
+- [ ] T046 [US2] Add message input loop to ClientCommand for user message entry
+- [ ] T047 [US2] Add message display to ClientCommand showing sender, timestamp, content
+- [ ] T048 [US2] Add message display to ServerCommand showing which client sent message
+- [ ] T049 [US2] Add color-coding to messages (client=green, server=blue, system=yellow, error=red)
+
+### Message Edge Cases for US2
+
+- [ ] T050 [US2] Handle disconnected client trying to send message (show error, prevent send)
+- [ ] T051 [US2] Handle oversized messages (>8KB) with validation and user-friendly error
+
+**Checkpoint**: User Story 2 complete - Bidirectional messaging working
+
+---
+
+## Phase 5: User Story 3 - Multiple Client Management (Priority: P3)
+
+**Goal**: Server handles multiple concurrent clients with independent message routing
+
+**Independent Test**:
+1. Start server
+2. Connect Client 1, send message "Hello from Client 1"
+3. Connect Client 2, send message "Hello from Client 2"
+4. Verify server shows both messages with client identification
+5. Send broadcast from server, verify both clients receive it
+6. Disconnect Client 1, verify Client 2 remains connected and functional
+
+### Multi-Client Server Enhancement for US3
+
+- [ ] T052 [US3] Enhance SocketServer to track multiple clients using ConcurrentDictionary<string, ClientSession>
+- [ ] T053 [US3] Implement BroadcastAsync method in SocketServer to send messages to all connected clients
+- [ ] T054 [US3] Implement SendToClientAsync method in SocketServer for targeted client messaging
+- [ ] T055 [US3] Add client identification in server message display (show session ID or display name)
+- [ ] T056 [US3] Implement IDENTIFY protocol command for clients to set display names
+
+### Client Session Management for US3
+
+- [ ] T057 [US3] Add DisplayName property handling to ClientSession
+- [ ] T058 [US3] Implement client list tracking with add/remove on connect/disconnect
+- [ ] T059 [US3] Add SYS:client-joined and SYS:client-left system messages broadcast to all clients
+
+### UI for Multi-Client for US3
+
+- [ ] T060 [US3] Add live client count display to ServerCommand status table
+- [ ] T061 [US3] Implement CMD:list-clients command to show all connected clients
+- [ ] T062 [US3] Add client list view in ServerCommand UI showing session IDs and display names
+- [ ] T063 [US3] Show system messages in ClientCommand when other clients join/leave
+
+### Testing Multi-Client Scenarios for US3
+
+- [ ] T064 [US3] Test server handling 10+ concurrent clients (stress test)
+- [ ] T065 [US3] Test rapid connect/disconnect scenarios
+- [ ] T066 [US3] Test message isolation (client 1 messages don't interfere with client 2)
+
+**Checkpoint**: User Story 3 complete - Multi-client support working
+
+---
+
+## Phase 6: User Story 4 - Connection Lifecycle Visualization (Priority: P4)
+
+**Goal**: Enhanced visual feedback for all connection states and message flow
+
+**Independent Test**:
+1. Start server, verify "Listening" state shown in green
+2. Connect client, verify transition: Disconnected → Connecting → Connected
+3. Send message, verify transmission confirmation
+4. Cause error (invalid port), verify clear error explanation
+5. Disconnect, verify state transition and cleanup
+
+### Enhanced Status Display for US4
+
+- [ ] T067 [US4] Implement live status table in ServerCommand using Spectre.Console LiveDisplay
+- [ ] T068 [US4] Add connection state color-coding (green=connected, yellow=connecting, red=error, gray=disconnected)
+- [ ] T069 [US4] Show connection duration in real-time in status display
+- [ ] T070 [US4] Display bytes sent/received counters in ConnectionView
+- [ ] T071 [US4] Add connection timeline panel showing recent state changes
+
+### Message Flow Visualization for US4
+
+- [ ] T072 [US4] Add message transmission indicators (→ for sending, ← for receiving)
+- [ ] T073 [US4] Show message delivery confirmation with timestamp
+- [ ] T074 [US4] Implement message status tracking (Pending → Sent → Delivered)
+- [ ] T075 [US4] Add visual separator between messages for clarity
+
+### Error Visualization for US4
+
+- [ ] T076 [US4] Enhance error messages with Spectre.Console panels showing "What this means" and "How to fix"
+- [ ] T077 [US4] Add error context (what operation was attempted when error occurred)
+- [ ] T078 [US4] Show suggested actions for common errors (port in use → try different port)
+
+### Connection Lifecycle Events for US4
+
+- [ ] T079 [US4] Log and display all connection state transitions with timestamps
+- [ ] T080 [US4] Add connection event history view (last 10 events)
+- [ ] T081 [US4] Implement connection statistics panel (total connections, uptime, messages exchanged)
+
+**Checkpoint**: User Story 4 complete - Rich visual feedback implemented
+
+---
+
+## Phase 7: User Story 5 - Interactive Learning Exercises (Priority: P5)
+
+**Goal**: Guided exercises with validation and feedback for progressive learning
+
+**Independent Test**:
+1. Run `dotnet run --project src/SocketLearning.CLI -- exercise list`
+2. Verify 3 exercises shown in order
+3. Run `dotnet run --project src/SocketLearning.CLI -- exercise start 01-basic-connection`
+4. Follow instructions, complete checkpoints
+5. Verify validation feedback and completion message
+
+### Exercise System Core for US5
+
+- [ ] T082 [P] [US5] Create DifficultyLevel, ValidationType, ValidationMode enums in src/SocketLearning.Core/Models/Exercise.cs
+- [ ] T083 [P] [US5] Create Exercise model in src/SocketLearning.Core/Models/Exercise.cs with validation, hints, code examples
+- [ ] T084 [P] [US5] Create ValidationCheckpoint and CodeExample models in src/SocketLearning.Core/Models/Exercise.cs
+- [ ] T085 [P] [US5] Create ExerciseEvent and ExerciseEventType in src/SocketLearning.Core/Models/ExerciseEvent.cs
+- [ ] T086 [US5] Create ContentProvider class in src/SocketLearning.Core/Infrastructure/ContentProvider.cs for loading exercises from JSON
+- [ ] T087 [US5] Create ExerciseValidator class in src/SocketLearning.Core/Services/ExerciseValidator.cs with event-based checkpoint tracking
+
+### Exercise Content for US5
+
+- [ ] T088 [P] [US5] Create 01-basic-connection.json in content/exercises/ for basic connection exercise
+- [ ] T089 [P] [US5] Create 02-message-exchange.json in content/exercises/ for messaging exercise
+- [ ] T090 [P] [US5] Create 03-multi-client.json in content/exercises/ for multi-client exercise
+- [ ] T091 [P] [US5] Create socket-basics.md in content/docs/ explaining what sockets are
+- [ ] T092 [P] [US5] Create client-server-model.md in content/docs/ explaining client-server architecture
+- [ ] T093 [P] [US5] Create tcp-vs-udp.md in content/docs/ comparing TCP and UDP protocols
+
+### Exercise CLI Commands for US5
+
+- [ ] T094 [US5] Create ExerciseCommand class in src/SocketLearning.CLI/Commands/ExerciseCommand.cs
+- [ ] T095 [US5] Implement "exercise list" subcommand showing all available exercises
+- [ ] T096 [US5] Implement "exercise start <id>" subcommand to begin an exercise
+- [ ] T097 [US5] Implement "exercise hint" subcommand to show hints for current exercise
+
+### Exercise UI for US5
+
+- [ ] T098 [US5] Create ExerciseView class in src/SocketLearning.CLI/UI/ExerciseView.cs
+- [ ] T099 [US5] Display exercise instructions with Spectre.Console markup and panels
+- [ ] T100 [US5] Show checkpoint progress with progress bar or checklist
+- [ ] T101 [US5] Display code examples with syntax highlighting using Spectre.Console
+- [ ] T102 [US5] Show completion message with statistics (time taken, checkpoints completed)
+
+### Exercise Validation Integration for US5
+
+- [ ] T103 [US5] Wire ExerciseValidator to SocketServer/SocketClient events
+- [ ] T104 [US5] Implement checkpoint validation for connection-established
+- [ ] T105 [US5] Implement checkpoint validation for message-sent and message-received
+- [ ] T106 [US5] Implement checkpoint validation for multi-client-connected
+- [ ] T107 [US5] Add real-time checkpoint completion feedback in UI
+
+**Checkpoint**: User Story 5 complete - Exercise system fully functional
+
+---
+
+## Phase 8: Polish & Cross-Cutting Concerns
+
+**Purpose**: Final improvements, documentation, and production readiness
+
+### Documentation
+
+- [ ] T108 [P] Create README.md in repository root with project overview, installation, and usage instructions
+- [ ] T109 [P] Add code comments and XML documentation to all public APIs
+- [ ] T110 [P] Create QUICKSTART.md with step-by-step tutorial for first-time users
+- [ ] T111 [P] Add inline help text for all CLI commands using Spectre.Console
+
+### Error Handling & Robustness
+
+- [ ] T112 [P] Add comprehensive error handling for all socket exceptions
+- [ ] T113 [P] Implement timeout handling for idle connections (5-minute timeout)
+- [ ] T114 [P] Add connection retry logic with exponential backoff for client
+- [ ] T115 [P] Handle edge case: server shutdown while clients connected (graceful disconnect all)
+- [ ] T116 [P] Handle edge case: network interruption mid-message
+
+### Performance & Optimization
+
+- [ ] T117 [P] Implement message buffer pooling to reduce GC pressure
+- [ ] T118 [P] Add performance metrics logging (messages/sec, connection time)
+- [ ] T119 [P] Optimize UI refresh rate to reduce CPU usage
+- [ ] T120 [P] Test and validate 10+ concurrent client performance target
+
+### Configuration & Extensibility
+
+- [ ] T121 [P] Add configuration file support (appsettings.json) for default port, timeouts
+- [ ] T122 [P] Add command-line arguments validation and help text
+- [ ] T123 [P] Implement logging levels (verbose, normal, quiet)
+- [ ] T124 [P] Add option to save session logs to file
+
+### Platform Compatibility
+
+- [ ] T125 [P] Test on Windows and verify firewall prompt handling
+- [ ] T126 [P] Test on macOS and verify any platform-specific behaviors
+- [ ] T127 [P] Test on Linux and verify no platform-specific issues
+- [ ] T128 [P] Document platform-specific setup requirements
+
+### Final Validation
+
+- [ ] T129 Perform end-to-end test of all 5 user stories
+- [ ] T130 Validate all success criteria from spec.md (SC-001 through SC-008)
+- [ ] T131 Review code quality and refactor any technical debt
+- [ ] T132 Final documentation review and updates
+
+---
+
+## Task Dependencies & Parallel Execution
+
+### Story Completion Order (with dependencies)
+
+```
+Phase 1 (Setup) 
+    ↓
+Phase 2 (Foundational) [BLOCKING - must complete first]
+    ↓
+┌───────────────────────────────────────────────┐
+│ User Stories (can be done in parallel)       │
+├───────────────────────────────────────────────┤
+│ US1 (P1) ✓ MVP - no dependencies             │
+│ US2 (P2) → requires US1                      │
+│ US3 (P3) → requires US2                      │
+│ US4 (P4) → requires US1, US2, US3            │
+│ US5 (P5) → requires US1, US2, US3            │
+└───────────────────────────────────────────────┘
+    ↓
+Phase 8 (Polish)
+```
+
+### Recommended Implementation Order
+
+**MVP First Approach** (Fastest path to working product):
+1. Phase 1: Setup (T001-T009)
+2. Phase 2: Foundational (T010-T020) 
+3. Phase 3: US1 Basic Connection (T021-T036)
+4. **✓ MVP COMPLETE** - Learners can now connect client to server
+
+**Incremental Expansion**:
+5. Phase 4: US2 Messaging (T037-T051)
+6. Phase 5: US3 Multi-Client (T052-T066)
+7. Phase 6: US4 Visualization (T067-T081)
+8. Phase 7: US5 Exercises (T082-T107)
+9. Phase 8: Polish (T108-T132)
+
+### Parallel Execution Opportunities
+
+**Within Phase 2** (after models complete):
+- T019-T020 can be done in parallel
+
+**Within US1** (Phase 3):
+- T021-T024 (socket implementations) in parallel
+- T027-T030 (CLI commands) in parallel after socket implementations
+- T031-T032 (UI components) in parallel
+- T035-T036 (error handling) in parallel
+
+**Within US2** (Phase 4):
+- T037-T038 (message parsing/validation) in parallel
+- T045-T049 (UI components) in parallel
+
+**Within US5** (Phase 7):
+- T082-T085 (models) in parallel
+- T088-T093 (content creation) in parallel
+- All can be done by different team members
+
+**Within Polish** (Phase 8):
+- Most tasks (T108-T128) can be done in parallel
+
+---
+
+## Implementation Strategy
+
+### MVP Definition
+**User Story 1 (Phase 3)** is the MVP:
+- Learners can start a server
+- Learners can connect a client
+- Connection status is visible
+- Basic error messages work
+
+This delivers immediate educational value and can be tested independently.
+
+### Incremental Delivery Plan
+
+**Week 1**: Phases 1-3 (Setup → Foundational → US1)
+- Result: Working client-server connection
+
+**Week 2**: Phase 4 (US2)
+- Result: Bidirectional messaging works
+
+**Week 3**: Phase 5 (US3)
+- Result: Multi-client support complete
+
+**Week 4**: Phases 6-7 (US4-US5)
+- Result: Full visual feedback and exercises
+
+**Week 5**: Phase 8 (Polish)
+- Result: Production-ready, documented
+
+### Testing Strategy
+
+**Manual Testing** (Primary):
+- Start server in one terminal
+- Start client(s) in other terminal(s)
+- Test each user story's acceptance scenarios
+- Use telnet for protocol testing: `telnet localhost 5000`
+
+**Automated Testing** (Optional - if time allows):
+- Can be added later per plan.md
+- Focus on core socket logic if implemented
+
+---
+
+## Summary
+
+**Total Tasks**: 132
+**User Stories**: 5 (P1-P5)
+**Phases**: 8 (Setup → Foundational → 5×User Stories → Polish)
+
+**Task Distribution by Story**:
+- Setup: 9 tasks
+- Foundational: 11 tasks
+- US1 (Basic Connection): 16 tasks
+- US2 (Messaging): 15 tasks
+- US3 (Multi-Client): 15 tasks
+- US4 (Visualization): 15 tasks
+- US5 (Exercises): 26 tasks
+- Polish: 25 tasks
+
+**Parallel Opportunities**: 67 tasks marked [P] can be done in parallel
+
+**MVP Scope**: Phases 1-3 (36 tasks) delivers working basic connection
+
+**Independent Testing**: Each user story phase includes specific test criteria
+
+**Format Validation**: ✅ All 132 tasks follow checklist format with ID, optional [P] marker, [Story] label where applicable, and file paths
+
+---
+
+## Next Steps
+
+1. **Start with MVP**: Complete Phases 1-3 first
+2. **Test US1**: Verify basic connection works end-to-end
+3. **Iterate**: Add user stories incrementally (US2 → US3 → US4 → US5)
+4. **Polish**: Add cross-cutting concerns in final phase
+5. **Validate**: Test all success criteria from spec.md
+
+Each phase should result in a working, independently testable feature increment.
